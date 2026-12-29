@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قصه‌لند | دنیای بی‌پایان داستان‌ها</title><style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:#f0f8ff;
+color:#355675;
+}
+header{
+background:linear-gradient(135deg,#9bd2f5,#dcefff);
+padding:28px 15px;
+text-align:center;
+border-radius:0 0 40px 40px;
+}
+header h1{
+font-size:38px;
+margin:5px;
+color:#28628e;
+}
+header p{font-size:14px}
+nav{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:9px;
+padding:15px;
+background:#e3f2ff;
+}
+button{
+border:none;
+padding:12px 18px;
+border-radius:18px;
+background:#78b9e8;
+color:white;
+font-family:inherit;
+cursor:pointer;
+}
+button:hover{background:#397eaf}
+.container{
+max-width:1100px;
+margin:auto;
+padding:20px;
+}
+.section{display:none}
+.section.active{display:block}
+h2{text-align:center}
+input,select,textarea{
+width:100%;
+padding:13px;
+margin:8px 0;
+border:1px solid #b8dcf5;
+border-radius:13px;
+font-family:inherit;
+background:white;
+}
+textarea{min-height:100px}
+.box{
+background:white;
+padding:22px;
+border-radius:22px;
+margin:20px 0;
+box-shadow:0 5px 20px #d5e8f7;
+}
+.books{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:18px;
+}
+.book{
+background:white;
+padding:18px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 4px 15px #d5e8f7;
+}
+.book .icon{font-size:55px}
+.book h3{font-size:17px}
+.small{font-size:12px;color:#7794aa}
+.search{font-size:15px}
+.hero{
+text-align:center;
+padding:35px 15px;
+background:linear-gradient(135deg,#d9efff,#f4faff);
+border-radius:25px;
+line-height:2;
+}
+.hero .big{font-size:65px}
+footer{
+background:#d9edff;
+text-align:center;
+padding:30px;
+margin-top:40px;
+}
+a{color:#2877ae}
+.empty{text-align:center;padding:30px}
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.badge{
+background:#e4f3ff;
+padding:5px 10px;
+border-radius:12px;
+font-size:12px;
+}
+</style></head><body><header>
+<h1>🦋 قصه‌لند</h1>
+<p>هر کتاب، دریچه‌ای به یک دنیای تازه است ✨</p>
+</header><nav>
+<button onclick="show('home')">🏠 خانه</button>
+<button onclick="show('library')">📚 کتابخانه</button>
+<button onclick="show('publish')">✍️ انتشار کتاب</button>
+<button onclick="show('profile')">👤 حساب کاربری</button>
+<button onclick="show('about')">🌸 درباره ما</button>
+</nav><main class="container"><section id="home" class="section active"><div class="hero">
+<div class="big">📖✨</div>
+<h2>به قصه‌لند خوش آمدی!</h2>
+<p>اینجا می‌توانی داستان بخوانی، بنویسی و دنیای خیالی خودت را بسازی.</p>
+<button onclick="show('library')">ورود به کتابخانه</button>
+<button onclick="show('publish')">نویسنده شو</button>
+</div><div class="box">
+<h2>🔎 جست‌وجوی کتاب</h2>
+<input id="searchHome" class="search" placeholder="نام کتاب یا نویسنده..." oninput="renderBooks()">
+</div><h2>🌟 کتاب‌های قصه‌لند</h2>
+<div id="homeBooks" class="books"></div></section><section id="library" class="section">
+<h2>📚 کتابخانه بزرگ قصه‌لند</h2><div class="box">
+<input id="searchLibrary" placeholder="جست‌وجوی کتاب..." oninput="renderBooks()"><select id="genreFilter" onchange="renderBooks()">
+<option value="">همه ژانرها</option>
+<option>فانتزی</option>
+<option>ماجراجویی</option>
+<option>علمی</option>
+<option>معمایی</option>
+<option>تاریخی</option>
+<option>داستان کوتاه</option>
+<option>داستان بلند</option>
+<option>رمان</option>
+</select><select id="ageFilter" onchange="renderBooks()">
+<option value="">همه گروه‌های سنی</option>
+<option>کودکان</option>
+<option>نوجوانان</option>
+<option>بزرگسالان</option>
+</select><select id="languageFilter" onchange="renderBooks()">
+<option value="">همه زبان‌ها</option>
+<option>فارسی</option>
+<option>English</option>
+<option>چندزبانه</option>
+</select>
+</div><div id="libraryBooks" class="books"></div>
+</section><section id="publish" class="section">
+<h2>✍️ انتشار کتاب جدید</h2><div class="box">
+<label>نام کتاب</label>
+<input id="title" placeholder="عنوان کتاب"><label>نام نویسنده</label>
+<input id="author" placeholder="نام نویسنده">
+
+<label>توضیحات کتاب</label>
+
+<textarea id="description" placeholder="درباره کتاب بنویس..."></textarea><label>ژانر کتاب</label>
+<select id="genre">
+
+<option>فانتزی</option>
+<option>ماجراجویی</option>
+<option>علمی</option>
+<option>معمایی</option>
+<option>تاریخی</option>
+<option>داستان کوتاه</option>
+<option>داستان بلند</option>
+<option>رمان</option>
+</select><label>گروه سنی</label>
+<select id="age">
+
+<option>کودکان</option>
+<option>نوجوانان</option>
+<option>بزرگسالان</option>
+<option>همه سنین</option>
+</select><label>زبان کتاب</label>
+<select id="language">
+
+<option>فارسی</option>
+<option>English</option>
+<option>چندزبانه</option>
+</select><label>نوع فایل کتاب (PDF)</label>
+<input type="file" id="pdf" accept=".pdf,application/pdf">
+
+<button onclick="publishBook()">📖 ثبت کتاب</button>
+
+<p id="publishMessage"></p>
+</div>
+</section><section id="profile" class="section">
+<h2>👤 حساب کاربری من</h2><div class="box">
+<h3>ورود یا ساخت پروفایل نمایشی</h3>
+<input id="username" placeholder="نام نمایشی شما">
+<button onclick="login()">ورود</button>
+<div id="profileInfo"></div>
+</div><div class="box">
+<h3>📚 کتاب‌های من</h3>
+<div id="myBooks"></div>
+</div>
+</section><section id="about" class="section">
+<div class="box">
+<h2>🌸 درباره قصه‌لند</h2>
+<p style="line-height:2.5;text-align:center">
+قصه‌لند یک دنیای داستانی برای نویسندگان و کتاب‌خوان‌هاست.
+هدف ما ایجاد فضایی برای خواندن، نوشتن و به اشتراک گذاشتن داستان‌هاست.
+<br>
+اینجا هر کسی می‌تواند خالق یک دنیای تازه باشد.
+<br>
+🦋 قصه‌لند؛ جایی که خیال پایان ندارد.
+</p>
+</div>
+</section></main><footer>
+<p>🦋 قصه‌لند</p>
+<p>دنیای بی‌پایان داستان‌ها</p>
+</footer><script>
+
+let books=JSON.parse(localStorage.getItem('ghesseBooks')||'[]');
+let currentUser=localStorage.getItem('ghesseUser')||'';
+
+function show(id){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+renderBooks();
+renderProfile();
+}
+
+function saveBooks(){
+localStorage.setItem('ghesseBooks',JSON.stringify(books));
+}
+
+function safe(text){
+return String(text||'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+}
+
+function renderBooks(){
+
+let q=(
+document.getElementById('searchHome').value||
+document.getElementById('searchLibrary').value||
+''
+).toLowerCase();
+
+let genre=document.getElementById('genreFilter').value;
+let age=document.getElementById('ageFilter').value;
+let language=document.getElementById('languageFilter').value;
+
+let filtered=books.filter(b=>
+(b.title.toLowerCase().includes(q)||
+b.author.toLowerCase().includes(q))&&
+(!genre||b.genre===genre)&&
+(!age||b.age===age||b.age==='همه سنین')&&
+(!language||b.language===language)
+);
+
+let html=filtered.map(b=>`
+<div class="book">
+<div class="icon">📘</div>
+<h3>${safe(b.title)}</h3>
+<p>نویسنده: ${safe(b.author)}</p>
+<p class="small">${safe(b.genre)} | ${safe(b.age)}</p>
+<span class="badge">${safe(b.language)}</span>
+<p>${safe(b.description)}</p>
+<button onclick="readBook('${b.id}')">مشاهده کتاب</button>
+</div>
+`).join('')||'<div class="empty">هنوز کتابی ثبت نشده است 📚</div>';
+
+document.getElementById('homeBooks').innerHTML=html;
+document.getElementById('libraryBooks').innerHTML=html;
+}
+
+function publishBook(){
+
+let title=document.getElementById('title').value.trim();
+let author=document.getElementById('author').value.trim();
+let description=document.getElementById('description').value.trim();
+let file=document.getElementById('pdf').files[0];
+
+if(!title||!author){
+alert('نام کتاب و نویسنده را وارد کن.');
+return;
+}
+
+if(file&&file.type!=='application/pdf'){
+alert('فقط فایل PDF پذیرفته می‌شود.');
+return;
+}
+
+if(file&&file.size>2*1024*1024){
+alert('برای این نسخه نمایشی فایل باید کمتر از ۲ مگابایت باشد.');
+return;
+}
+
+let book={
+id:Date.now().toString(),
+title,
+author,
+description,
+genre:document.getElementById('genre').value,
+age:document.getElementById('age').value,
+language:document.getElementById('language').value,
+file:null,
+owner:currentUser||author
+};
+
+books.push(book);
+saveBooks();
+
+if(file){
+let reader=new FileReader();
+reader.onload=function(){
+book.file=reader.result;
+saveBooks();
+};
+reader.readAsDataURL(file);
+}
+
+document.getElementById('publishMessage').innerText=
+'کتاب در فهرست محلی این مرورگر ثبت شد!';
+
+['title','author','description','pdf'].forEach(id=>{
+document.getElementById(id).value='';
+});
+
+renderBooks();
+renderProfile();
+}
+
+function readBook(id){
+let b=books.find(x=>x.id===id);
+if(!b)return;
+
+if(b.file){
+let win=window.open();
+if(win){
+win.document.write('<iframe src="'+b.file+'" style="width:100%;height:100%;border:0"></iframe>');
+}
+}else{
+alert('فایل PDF برای این کتاب ثبت نشده است.');
+}
+}
+
+function login(){
+let name=document.getElementById('username').value.trim();
+if(!name){
+alert('نام خود را وارد کن.');
+return;
+}
+currentUser=name;
+localStorage.setItem('ghesseUser',name);
+renderProfile();
+}
+
+function renderProfile(){
+let info=document.getElementById('profileInfo');
+let mine=document.getElementById('myBooks');
+
+if(!currentUser){
+info.innerHTML='<p>هنوز وارد حساب نمایشی نشده‌ای.</p>';
+mine.innerHTML='';
+return;
+}
+
+let my=books.filter(b=>b.owner===currentUser);
+
+info.innerHTML=`
+<h3>سلام ${safe(currentUser)} 🌸</h3>
+<p>تعداد کتاب‌های ثبت‌شده: ${my.length}</p>
+`;
+
+mine.innerHTML=my.map(b=>
+`<p>📖 ${safe(b.title)}</p>`
+).join('')||'هنوز کتابی ثبت نکرده‌ای.';
+}
+
+renderBooks();
+renderProfile();
+
+</script></body>
+</html>
